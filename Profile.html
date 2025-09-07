@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About | Help | Contact</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    /* Background */
+    body {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #2193b0, #6dd5ed);
+      background-attachment: fixed;
+      background-size: cover;
+      font-family: "Segoe UI", Arial, sans-serif;
+      margin: 0;
+      color: #fff;
+    }
+
+    /* Header */
+    header {
+      background: rgba(33, 147, 176, 0.95);
+      color: white;
+      padding: 15px 25px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+    }
+    header .logo {
+      font-size: 1.4rem;
+      font-weight: bold;
+    }
+    header nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 20px;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+    header nav a:hover {
+      color: #ffdd57;
+    }
+
+    /* Topbar */
+    .topbar {
+      background: rgba(0,0,0,0.25);
+      padding: 8px 20px;
+      text-align: right;
+    }
+    .topbar a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    /* Section Styling */
+    .section {
+      padding: 50px 20px;
+      max-width: 1000px;
+      margin: 50px auto;
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(14px);
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      animation: fadeIn 1s ease;
+    }
+    h2 {
+      text-align: center;
+      font-size: 2rem;
+      margin-bottom: 30px;
+      color: #fff;
+      letter-spacing: 1px;
+    }
+
+    /* About Section */
+    .about-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 25px;
+      align-items: center;
+    }
+    .about-text p {
+      font-size: 1.1rem;
+      line-height: 1.6;
+      color: #f5f5f5;
+      margin-bottom: 15px;
+    }
+
+    /* Photos styled like Dashboard Cards */
+    .about-images {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .about-images img {
+      width: 180px;
+      height: 180px;
+      border-radius: 20px;
+      object-fit: cover;
+      background: rgba(255,255,255,0.08);
+      border: 2px solid rgba(255,255,255,0.4);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.4), 0 0 15px rgba(33,147,176,0.7);
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+    .about-images img:hover {
+      transform: scale(1.07);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5), 0 0 25px rgba(109,213,237,0.9);
+    }
+
+    /* FAQ Section */
+    .faq p {
+      background: rgba(255,255,255,0.1);
+      padding: 12px 15px;
+      border-radius: 12px;
+      margin: 12px 0;
+      color: #f9f9f9;
+      font-size: 1.05rem;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.25);
+    }
+
+    /* Social Links */
+    .social-links {
+      text-align: center;
+      margin: 20px 0;
+    }
+    .social-links a {
+      color: #fff;
+      background: rgba(33,147,176,0.85);
+      padding: 12px;
+      border-radius: 50%;
+      font-size: 1.3rem;
+      margin: 0 8px;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+    .social-links a:hover {
+      background: #ffdd57;
+      color: #222;
+      transform: scale(1.15);
+    }
+
+    /* Contact Form */
+    form {
+      display: flex;
+      flex-direction: column;
+      max-width: 500px;
+      margin: auto;
+    }
+    form label {
+      margin-top: 10px;
+      font-weight: 500;
+      color: #fff;
+    }
+    form input, form textarea {
+      padding: 12px;
+      margin: 8px 0;
+      border-radius: 10px;
+      border: none;
+      outline: none;
+      background: rgba(255,255,255,0.15);
+      color: #fff;
+      font-size: 1rem;
+      box-shadow: inset 0 2px 6px rgba(0,0,0,0.2);
+    }
+    form textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+    form button {
+      margin-top: 12px;
+      background: #2193b0;
+      color: white;
+      padding: 12px;
+      border: none;
+      cursor: pointer;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: bold;
+      transition: 0.3s;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    }
+    form button:hover {
+      background: #ffdd57;
+      color: #222;
+      transform: translateY(-2px);
+    }
+
+    /* Footer */
+    footer {
+      background: rgba(33, 147, 176, 0.95);
+      color: white;
+      padding: 12px;
+      text-align: center;
+      margin-top: auto;
+      font-size: 0.95rem;
+      letter-spacing: 0.5px;
+      box-shadow: 0 -4px 12px rgba(0,0,0,0.4);
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="logo">📚 Study Planner</div>
+    <nav>
+      <a href="index.html">Dashboard</a>
+      <a href="#about">About</a>
+      <a href="#help">Help</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+  <header class="topbar">
+    <nav class="top-links">
+      <a href="index.html">⬅ Back to Dashboard</a>
+    </nav>
+  </header>
+
+  <!-- About Section -->
+  <section id="about" class="section">
+    <h2>About Us</h2>
+    <div class="about-container">
+      <div class="about-text">
+        <p>We are <strong>Amaan Khan</strong> and <strong>Mohammed Siddibilal</strong> — Aspiring IT Software Developers passionate about creating innovative, user-friendly applications that make life easier.</p>
+        <p>Our mission is to combine creativity, technology, and problem-solving skills to build efficient solutions for everyday challenges.</p>
+      </div>
+      <div class="about-images">
+        <img src="static/images/Amn_1.jpg" alt="Amaan">
+        <img src="static/images/Mohd.jpg" alt="Mohammed">
+      </div>
+    </div>
+  </section>
+
+  <!-- Help Section -->
+  <section id="help" class="section">
+    <h2>Help & FAQs</h2>
+    <div class="faq">
+      <p><strong>Q:</strong> How do I save my course progress?</p>
+      <p><strong>A:</strong> Click the save icon next to any course or video, and it will be added to your saved section.</p>
+
+      <p><strong>Q:</strong> Can I access this on mobile?</p>
+      <p><strong>A:</strong> Yes! The site is fully responsive.</p>
+
+      <p><strong>Q:</strong> Who can I contact for technical issues?</p>
+      <p><strong>A:</strong> Use the contact form below or email us directly :- studyplanner@gmail.com.</p>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="section">
+    <h2>Contact Us</h2>
+    <p style="text-align:center;">Email: <a href="mailto:studyplanner@gmail.com" style="color:#ffdd57;">studyplanner@gmail.com</a></p>
+
+    <div class="social-links">
+      <a href="https://www.instagram.com/amaanzk_19?igsh=MW10N2hoY2ZldGx3Ng==" target="_blank"><i class="fab fa-instagram"></i></a>
+      <a href="https://www.facebook.com/share/17QaziAHte/" target="_blank"><i class="fab fa-facebook"></i></a>
+      <a href="https://www.linkedin.com/public-profile/settings?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_self_edit_contact-info%3BiW674g0dR9WUjeTuyBnPrA%3D%3D" target="_blank"><i class="fab fa-linkedin"></i></a>
+      <a href="https://github.com/M-ohd9090" target="_blank"><i class="fab fa-github"></i></a>
+    </div>
+
+    <form id="contactForm" action="/submit" method="POST">
+      <label>Name:</label>
+      <input type="text" name="name" required>
+
+      <label>Email:</label>
+      <input type="email" name="email" required>
+
+      <label>Message:</label>
+      <textarea name="message" required></textarea>
+
+      <button type="submit">Submit</button>
+    </form>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 Study Planner. All rights reserved.</p>
+  </footer>
+</body>
+</html>
